@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Pro - Contraste Mejorado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary-dark: #1f2937;
+            --transition-smooth: all 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            width: 950px;
+            max-width: 100%;
+            min-height: 600px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- FORMULARIOS (FONDO BLANCO) --- */
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .sign-in { left: 0; width: 50%; z-index: 2; }
+        .sign-up { left: 0; width: 50%; opacity: 0; z-index: 1; filter: blur(4px); }
+
+        .container.active .sign-in { transform: translateX(100%); opacity: 0; filter: blur(4px); }
+        .container.active .sign-up {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            filter: blur(0);
+        }
+
+        form {
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 50px;
+            height: 100%;
+            text-align: center;
+        }
+
+        h1 { 
+            font-weight: 800; 
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        input {
+            background-color: #f1f5f9;
+            border: none;
+            margin: 8px 0;
+            padding: 15px 20px;
+            font-size: 14px;
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+        }
+
+        .btn-main {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- PANEL DESLIZANTE (AZUL/OSCURO) --- */
+        .toggle-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1000;
+            border-radius: 100px 0 0 100px;
+        }
+
+        .container.active .toggle-container {
+            transform: translateX(-100%);
+            border-radius: 0 100px 100px 0;
+        }
+
+        .toggle {
+            background: linear-gradient(135deg, #374151 0%, #111827 100%);
+            height: 100%;
+            width: 200%;
+            position: relative;
+            left: -100%;
+            transform: translateX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .container.active .toggle { transform: translateX(50%); }
+
+        .toggle-panel {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 60px;
+            text-align: center;
+            top: 0;
+            transition: var(--transition-smooth);
+        }
+
+        /* CORRECCIÓN DE TEXTOS EN EL PANEL OSCURO */
+        .toggle-panel h1 {
+            color: #ffffff !important; /* Blanco puro */
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .toggle-panel p {
+            color: #f8fafc !important; /* Gris ultra claro / Blanco */
+            font-size: 15px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            border: 2px solid #ffffff;
+            padding: 12px 40px;
+            border-radius: 12px;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-ghost:hover {
+            background-color: #ffffff;
+            color: var(--primary-dark);
+        }
+
+        .toggle-left { transform: translateX(-200%); }
+        .container.active .toggle-left { transform: translateX(0); }
+        .toggle-right { right: 0; transform: translateX(0); }
+        .container.active .toggle-right { transform: translateX(200%); }
+        
+        .social-icons a {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 6px;
+            width: 42px;
+            height: 42px;
+            color: var(--primary-dark);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form>
+                <h1>Crear Cuenta</h1>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-google"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-apple"></i></a>
+                </div>
+                <input type="text" placeholder="Nombre">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Contraseña">
+                <button type="button" class="btn-main">REGISTRARSE</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form>
+                <h1>Iniciar Sesión</h1>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-google"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-apple"></i></a>
+                </div>
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Contraseña">
+                <button type="button" class="btn-main">ENTRAR</button>
+            </form>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>¡Hola de nuevo!</h1>
+                    <p>Accede a tu cuenta para gestionar tus proyectos y ver las últimas novedades.</p>
+                    <button class="btn-ghost" id="loginBtn">Ir al Login</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>¡Bienvenido!</h1>
+                    <p>Regístrate con tus datos personales para disfrutar de toda la experiencia Pro.</p>
+                    <button class="btn-ghost" id="registerBtn">Quiero Registrarme</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginBtn = document.getElementById('loginBtn');
+
+        registerBtn.addEventListener('click', () => container.classList.add("active"));
+        loginBtn.addEventListener('click', () => container.classList.remove("active"));
+    </script>
+</body>
+</html>

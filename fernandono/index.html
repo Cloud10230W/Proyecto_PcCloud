@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Control - Protección Civil Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-oscuro: #1e293b;
+            --azul-sidebar: #0f172a;
+            --azul-acento: #3b82f6;
+            --bg-body: #f8fafc;
+            --blanco: #ffffff;
+            --texto-principal: #1e293b;
+            --texto-muted: #94a3b8;
+            --rojo: #ef4444;
+            --amarillo: #f59e0b;
+            --verde: #10b981;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --sidebar-width: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--texto-principal);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR ACTUALIZADA CON SCROLL --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--azul-sidebar);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            padding: 30px 20px;
+            z-index: 100;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            
+            /* habilitar scroll */
+            overflow-y: auto;
+        }
+
+        /* Estilo opcional para que la barra de scroll se vea bien */
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .sidebar-brand {
+            padding: 0 10px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0; /* Evita que el logo se encoja */
+        }
+
+        .brand-logo {
+            width: 35px; height: 35px;
+            background: var(--azul-acento);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .brand-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    
+    
+    background-clip: text; 
+    
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+        
+
+        .user-profile {
+            padding: 25px 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            flex-shrink: 0;
+        }
+
+        .user-photo-container {
+            width: 65px; height: 65px;
+            background: linear-gradient(135deg, var(--azul-acento), #1d4ed8);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .user-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+        
+        .status-badge {
+            font-size: 0.65rem;
+            color: var(--verde);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            color: #475569;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 10px 0 15px 10px;
+        }
+
+        .sidebar-nav { display: flex; flex-direction: column; gap: 8px; }
+
+        .nav-button {
+            text-decoration: none;
+            color: #94a3b8;
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-button i { font-size: 1.1rem; width: 24px; text-align: center; opacity: 0.7; }
+
+        .nav-button:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: white;
+        }
+
+        .nav-button:hover i { opacity: 1; color: var(--azul-acento); }
+
+        /* Widget de Almacenamiento */
+        .storage-widget {
+            margin-top: 20px; /* Cambiado de auto para que fluya en el scroll */
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.05), transparent);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.05);
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            width: 100%; height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 65%; height: 100%;
+            background: var(--azul-acento);
+            box-shadow: 0 0 10px var(--azul-acento);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 35px 50px;
+            background: var(--blanco);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .header-title h1 { font-size: 1.6rem; font-weight: 800; color: var(--azul-oscuro); letter-spacing: -0.5px; }
+        .header-title p { color: var(--texto-muted); font-size: 0.95rem; margin-top: 2px; }
+
+        .boton-login {
+            text-decoration: none;
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .boton-login:hover { border-color: var(--azul-acento); color: var(--azul-acento); }
+
+        .content-body { padding: 40px 50px; }
+
+        .resumen-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .tarjeta {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: #e2e8f0; }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 6px; height: 100%;
+        }
+
+        .tarjeta.vencido::before { background: var(--rojo); }
+        .tarjeta.proximo::before { background: var(--amarillo); }
+        .tarjeta.al-dia::before { background: var(--verde); }
+
+        .card-title { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--texto-muted); margin-bottom: 15px; }
+        .numero { font-size: 3.5rem; font-weight: 800; line-height: 1; margin-bottom: 10px; display: block; }
+        .card-desc { font-size: 0.9rem; color: #475569; display: flex; align-items: center; gap: 8px; }
+
+        .boton-subir {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            background: var(--azul-oscuro);
+            color: white;
+            padding: 22px 45px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px -10px rgba(30, 41, 59, 0.5);
+        }
+
+        .boton-subir:hover { background: var(--azul-acento); transform: scale(1.03); }
+
+        @media (max-width: 1024px) {
+            .sidebar { width: 90px; padding: 20px 15px; overflow-y: visible; }
+            .brand-name, .user-name, .status-badge, .nav-label, .nav-button span, .storage-widget, .header-title p { display: none; }
+            .main-content { margin-left: 90px; }
+            .user-profile { padding: 15px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo"><i class="fas fa-shield-alt"></i></div>
+            <span class="brand-name">PC-CLOUD </span>
+        </div>
+
+        <div class="user-profile">
+            <div class="user-photo-container">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <p class="user-name">Negocio de Ejemplo</p>
+            <div class="status-badge">
+                <i class="fas fa-circle" style="font-size: 5px;"></i> Sistema Activo
+            </div>
+        </div>
+
+        <p class="nav-label">Menú de Navegación</p>
+
+        <nav class="sidebar-nav">
+            <a href="empresas.html" class="nav-button">
+                <i class="fas fa-city"></i>
+                <span>Empresas</span>
+            </a>
+            <a href="usuarios.html" class="nav-button">
+                <i class="fas fa-users-cog"></i> 
+                <span>Usuarios</span>
+            </a>
+            <a href="visualizacion.html" class="nav-button">
+                <i class="fas fa-folder-open"></i> 
+                <span>Consulta de documentos</span>
+            </a>
+        </nav>
+
+        <div class="storage-widget">
+            <p style="font-size: 0.75rem; font-weight: 600;">Almacenamiento</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="font-size: 0.65rem; color: var(--texto-muted);">6.5 GB de 10 GB utilizados</p>
+        </div>
+
+        <a href="logout.html" class="nav-button" style="margin-top: 20px; margin-bottom: 20px; color: #f87171; background: rgba(248, 113, 113, 0.05); flex-shrink: 0;">
+            <i class="fas fa-power-off"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div class="header-title">
+                <h1>Panel de Documentación</h1>
+                <p>Gestión inteligente de cumplimiento normativo</p>
+            </div>
+            <a href="login.html" class="boton-login">
+                <i class="fas fa-user-circle"></i> Mi Cuenta
+            </a>
+        </header>
+
+        <div class="content-body">
+            <section class="resumen-container">
+                <div class="tarjeta vencido">
+                    <h3 class="card-title">Documentos Vencidos</h3>
+                    <span class="numero" style="color: var(--rojo);">1</span>
+                    <p class="card-desc"><i class="fas fa-exclamation-triangle" style="color: var(--rojo);"></i> Recarga de Extintores</p>
+                </div>
+
+                <div class="tarjeta proximo">
+                    <h3 class="card-title">Próximos a Vencer</h3>
+                    <span class="numero" style="color: var(--amarillo);">2</span>
+                    <p class="card-desc"><i class="fas fa-clock" style="color: var(--amarillo);"></i> Póliza de Seguro Civil</p>
+                </div>
+
+                <div class="tarjeta al-dia">
+                    <h3 class="card-title">Vigentes / Al día</h3>
+                    <span class="numero" style="color: var(--verde);">5</span>
+                    <p class="card-desc"><i class="fas fa-check-circle" style="color: var(--verde);"></i> Plan de Contingencia</p>
+                </div>
+            </section>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="documentos.html" class="boton-subir">
+                    <i class="fas fa-cloud-upload-alt"></i> NUEVO DOCUMENTO
+                </a>
+                <p style="margin-top: 20px; color: var(--texto-muted); font-size: 0.85rem;">
+                    Formatos admitidos: PDF, JPG, PNG (Máx. 10MB)
+                </p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
